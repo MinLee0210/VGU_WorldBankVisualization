@@ -16,4 +16,3 @@ runOnSave   = true                     # auto-reload when you save app.py
 
 [client]
 showErrorDetails = false               # cleaner look in production
-toolbarMode      = "minimal"           # hides the top-right hamburger clutter

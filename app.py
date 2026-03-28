@@ -155,6 +155,7 @@ with st.sidebar:
             except Exception as exc:
                 st.error(f"❌ Failed to fetch data: {exc}")
 
+    # ── Download displayed data as CSV ───────────────────────────────────
     st.markdown("---")
     st.caption("Data source: World Bank Open Data API")
     st.caption(f"Countries: {', '.join(ALL_COUNTRIES)}")

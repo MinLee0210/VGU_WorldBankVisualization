@@ -122,7 +122,11 @@ class WorldBankDataLoader:
             except requests.RequestException as exc:
                 logger.warning(
                     "Request failed (attempt %d/%d) for %s/%s: %s",
-                    attempt, self.max_retries, country_code, indicator_code, exc,
+                    attempt,
+                    self.max_retries,
+                    country_code,
+                    indicator_code,
+                    exc,
                 )
                 time.sleep(self.retry_delay * attempt)
                 continue
@@ -130,8 +134,11 @@ class WorldBankDataLoader:
             if response.status_code != 200:
                 logger.warning(
                     "HTTP %d (attempt %d/%d) for %s/%s",
-                    response.status_code, attempt, self.max_retries,
-                    country_code, indicator_code,
+                    response.status_code,
+                    attempt,
+                    self.max_retries,
+                    country_code,
+                    indicator_code,
                 )
                 time.sleep(self.retry_delay * attempt)
                 continue
@@ -143,7 +150,10 @@ class WorldBankDataLoader:
             if "message" in body[0]:
                 logger.warning(
                     "API error (attempt %d/%d) for %s/%s: %s",
-                    attempt, self.max_retries, country_code, indicator_code,
+                    attempt,
+                    self.max_retries,
+                    country_code,
+                    indicator_code,
                     body[0]["message"],
                 )
                 time.sleep(self.retry_delay * attempt)
@@ -164,7 +174,9 @@ class WorldBankDataLoader:
 
         logger.error(
             "All %d attempts failed for %s/%s",
-            self.max_retries, country_code, indicator_code,
+            self.max_retries,
+            country_code,
+            indicator_code,
         )
         return None
 
@@ -185,7 +197,8 @@ class WorldBankDataLoader:
             if values is None:
                 logger.warning(
                     "Skipping indicator %s for %s — all retries failed",
-                    name, country_name,
+                    name,
+                    country_name,
                 )
                 continue
 

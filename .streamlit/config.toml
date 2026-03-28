@@ -1,0 +1,19 @@
+[theme]
+# Dark, premium palette inspired by midnight-blue dashboards
+base                = "light"
+primaryColor        = "#4f8ef7"        # vivid blue accent
+backgroundColor     = "#0b1622"        # deep navy page background
+secondaryBackgroundColor = "#111f30"   # slightly lighter for sidebar / cards
+textColor           = "#dce9f8"        # soft blue-white text
+font                = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless    = true
+runOnSave   = true                     # auto-reload when you save app.py
+
+[client]
+showErrorDetails = false               # cleaner look in production
+toolbarMode      = "minimal"           # hides the top-right hamburger clutter
